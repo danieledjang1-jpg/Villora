@@ -13,8 +13,10 @@ const server = http.createServer(app);
 
 const PORT = process.env.PORT || 5000;
 const JWT_SECRET = process.env.JWT_SECRET;
-const origins = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
-  .split(",").map(x => x.trim());
+const origins = [...new Set([
+  ...(process.env.CLIENT_ORIGIN || "http://localhost:5173").split(",").map(x => x.trim()),
+  "https://villora-platform.pages.dev"
+])];
 
 if (!JWT_SECRET || JWT_SECRET.length < 32) {
   throw new Error("Configure a JWT_SECRET of at least 32 characters.");
@@ -363,3 +365,4 @@ start().catch(error => {
   console.error("Villora startup failed:", error);
   process.exit(1);
 });
+
